@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+  <extension
+      id="mutationProblem"
+      name="Alveolo Scope Mutation Problem"
+      point="org.eclipse.core.resources.markers">
+    <super type="org.eclipse.core.resources.problemmarker"/>
+    <persistent value="true"/>
+    <attribute name="code"/>
+  </extension>
+
+  <extension point="org.eclipse.jdt.core.compilationParticipant">
+    <compilationParticipant
+        class="org.alveolo.scope.eclipse.AlveoloScopeCompilationParticipant"/>
+  </extension>
+
+  <extension
+      id="builder"
+      name="Alveolo Scope Builder"
+      point="org.eclipse.core.resources.builders">
+    <builder hasNature="true">
+      <run class="org.alveolo.scope.eclipse.AlveoloScopeBuilder"/>
+    </builder>
+  </extension>
+
+  <extension
+      id="nature"
+      name="Alveolo Scope Nature"
+      point="org.eclipse.core.resources.natures">
+    <runtime>
+      <run class="org.alveolo.scope.eclipse.AlveoloScopeNature"/>
+    </runtime>
+    <builder id="org.alveolo.scope.eclipse.builder"/>
+  </extension>
+
+  <extension point="org.eclipse.m2e.core.projectConfigurators">
+    <configurator
+        class="org.alveolo.scope.eclipse.AlveoloScopeMavenProjectConfigurator"
+        id="org.alveolo.scope.eclipse.mavenConfigurator"
+        name="Alveolo Scope"
+        runsAfter="org.eclipse.m2e.jdt.javaConfigurator?"/>
+  </extension>
+
+  <extension point="org.eclipse.m2e.core.lifecycleMappingMetadataSource">
+  </extension>
+
+  <extension point="org.eclipse.m2e.core.mavenProjectChangedListeners">
+    <listener
+        class="org.alveolo.scope.eclipse.AlveoloScopeMavenProjectListener"/>
+  </extension>
+</plugin>
